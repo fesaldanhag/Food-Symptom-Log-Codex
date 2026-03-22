@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food & Symptom Log UI Concept</title>
+    <style>
+      :root {
+        --bg: #f5f3ee;
+        --panel: #fffdf8;
+        --ink: #111111;
+        --line: #1c1c1c;
+        --muted: #5f5a56;
+        --pink: #f3c9d4;
+        --mint: #cfe9d9;
+        --butter: #f6e7b5;
+        --sky: #d7e5f6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Source Code Pro", "Courier New", monospace;
+        background:
+          radial-gradient(circle at top left, #ffffff 0, #ffffff 12%, transparent 12.5%) 0 0 / 18px 18px,
+          linear-gradient(180deg, #f9f7f2 0%, #ece8de 100%);
+        color: var(--ink);
+      }
+
+      .page {
+        max-width: 1500px;
+        margin: 0 auto;
+        padding: 32px 24px 80px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+
+      .panel,
+      .phone,
+      .web-card {
+        background: var(--panel);
+        border: 4px solid var(--line);
+        box-shadow: 8px 8px 0 #00000014;
+      }
+
+      .panel {
+        padding: 24px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 4px 8px;
+        border: 3px solid var(--line);
+        background: var(--butter);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 16px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+        line-height: 1.05;
+        margin-bottom: 14px;
+      }
+
+      .hero p {
+        color: var(--muted);
+        line-height: 1.6;
+        max-width: 60ch;
+      }
+
+      .style-notes {
+        display: grid;
+        gap: 12px;
+      }
+
+      .note {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border: 3px solid var(--line);
+        background: #fff;
+      }
+
+      .swatch {
+        width: 28px;
+        height: 28px;
+        border: 3px solid var(--line);
+        flex: 0 0 auto;
+      }
+
+      .screens {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(280px, 1fr));
+        gap: 24px;
+        align-items: start;
+      }
+
+      .phone {
+        border-radius: 28px;
+        padding: 18px;
+        background: linear-gradient(180deg, #fffdfa 0%, #f3eee4 100%);
+      }
+
+      .phone-inner {
+        min-height: 700px;
+        border: 4px solid var(--line);
+        background: #fff;
+        padding: 16px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+
+      .avatar {
+        width: 48px;
+        height: 48px;
+        border: 4px solid var(--line);
+        background:
+          linear-gradient(90deg, transparent 45%, #111 45%, #111 55%, transparent 55%),
+          linear-gradient(transparent 45%, #111 45%, #111 55%, transparent 55%),
+          var(--pink);
+        background-size: 12px 12px;
+      }
+
+      .tiny-btn,
+      .pill,
+      .symptom,
+      .food,
+      .tab,
+      .cta,
+      .timeline-card {
+        border: 3px solid var(--line);
+      }
+
+      .tiny-btn {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        background: var(--butter);
+        font-size: 18px;
+      }
+
+      .headline {
+        margin-bottom: 14px;
+      }
+
+      .headline h2 {
+        font-size: 26px;
+        margin-bottom: 8px;
+      }
+
+      .headline p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+
+      .tab {
+        padding: 8px 10px;
+        background: #fff;
+        font-size: 13px;
+      }
+
+      .tab.active {
+        background: var(--mint);
+      }
+
+      .cta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px;
+        background: var(--ink);
+        color: white;
+        margin-bottom: 16px;
+      }
+
+      .cards {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .timeline-card {
+        padding: 14px;
+        background: #fff;
+      }
+
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        margin-bottom: 10px;
+        color: var(--muted);
+      }
+
+      .food-row,
+      .symptom-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .food,
+      .symptom,
+      .pill {
+        padding: 8px 10px;
+        background: #fff;
+        font-size: 13px;
+      }
+
+      .food {
+        background: var(--butter);
+      }
+
+      .symptom {
+        background: var(--pink);
+      }
+
+      .pill {
+        display: inline-block;
+        background: var(--sky);
+        margin-top: 10px;
+      }
+
+      .section-title {
+        font-size: 15px;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+      }
+
+      .log-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .picker {
+        padding: 12px;
+        border: 3px solid var(--line);
+        min-height: 92px;
+        background: #fff;
+      }
+
+      .pixel-icon {
+        width: 34px;
+        height: 34px;
+        border: 3px solid var(--line);
+        margin-bottom: 10px;
+        background-size: 10px 10px;
+      }
+
+      .pizza {
+        background:
+          linear-gradient(90deg, #111 10px, transparent 10px),
+          linear-gradient(180deg, #111 10px, transparent 10px),
+          var(--butter);
+      }
+
+      .storm {
+        background:
+          linear-gradient(135deg, transparent 40%, #111 40%, #111 60%, transparent 60%),
+          var(--sky);
+      }
+
+      .moon {
+        background:
+          radial-gradient(circle at 60% 40%, transparent 10px, #111 10px, #111 13px, transparent 13px),
+          var(--mint);
+      }
+
+      .tummy {
+        background:
+          radial-gradient(circle at 50% 50%, #111 0 7px, transparent 7px),
+          var(--pink);
+      }
+
+      .summary-box {
+        padding: 14px;
+        border: 3px solid var(--line);
+        margin-bottom: 12px;
+      }
+
+      .summary-box.black {
+        background: var(--ink);
+        color: white;
+      }
+
+      .bars {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .bar {
+        display: grid;
+        grid-template-columns: 70px 1fr 36px;
+        gap: 8px;
+        align-items: center;
+        font-size: 12px;
+      }
+
+      .bar-track {
+        height: 16px;
+        border: 3px solid var(--line);
+        background: #fff;
+      }
+
+      .bar-fill {
+        height: 100%;
+        background: var(--pink);
+      }
+
+      .bar-fill.mint {
+        background: var(--mint);
+      }
+
+      .bar-fill.butter {
+        background: var(--butter);
+      }
+
+      .web-preview {
+        margin-top: 36px;
+      }
+
+      .web-card {
+        padding: 18px;
+      }
+
+      .web-grid {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        gap: 18px;
+      }
+
+      .sidebar,
+      .web-main-card {
+        border: 3px solid var(--line);
+        background: #fff;
+        padding: 14px;
+      }
+
+      .sidebar {
+        display: grid;
+        gap: 10px;
+      }
+
+      .menu-item {
+        padding: 10px;
+        border: 3px solid var(--line);
+        background: var(--panel);
+      }
+
+      .web-main {
+        display: grid;
+        gap: 14px;
+      }
+
+      .web-main-top {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 14px;
+      }
+
+      .caption {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 8px 0 20px;
+      }
+
+      @media (max-width: 1180px) {
+        .hero,
+        .screens,
+        .web-main-top,
+        .web-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="panel">
+          <div class="eyebrow">UI Direction</div>
+          <h1>Food + Symptom Log<br />Pixel-soft health tracking</h1>
+          <p>
+            A calm, black-and-white logging app with pastel accents, playful
+            pixel characters, and fast daily entries for food, bowel movements,
+            and symptoms like migraines, tummy aches, headaches, and night
+            sweats. The UI is designed to feel gentle and cute without losing
+            clarity around timelines and trigger patterns.
+          </p>
+          <p class="caption">
+            Font: Source Code Pro. Visual style: retro handheld game + soft
+            health journal.
+          </p>
+        </div>
+        <div class="panel style-notes">
+          <div class="note"><span class="swatch" style="background:#111;"></span>Primary UI in black, white, and warm paper tones.</div>
+          <div class="note"><span class="swatch" style="background:#f3c9d4;"></span>Pastel pink for body symptoms and alerts.</div>
+          <div class="note"><span class="swatch" style="background:#cfe9d9;"></span>Pastel mint for safe foods, calm days, and progress.</div>
+          <div class="note"><span class="swatch" style="background:#f6e7b5;"></span>Pastel butter for food tags and action buttons.</div>
+          <div class="note"><span class="swatch" style="background:#d7e5f6;"></span>Pastel blue for time filters and analytics panels.</div>
+        </div>
+      </section>
+
+      <section>
+        <div class="eyebrow">Mobile App Screens</div>
+        <p class="caption">
+          The first build should center on three core screens: Today, Add Log,
+          and Summary. This gives users a fast daily loop and an easy way to
+          spot patterns.
+        </p>
+        <div class="screens">
+          <article class="phone">
+            <div class="phone-inner">
+              <div class="topbar">
+                <div class="avatar"></div>
+                <div class="tiny-btn">+</div>
+              </div>
+              <div class="headline">
+                <h2>today.log</h2>
+                <p>Quick view of meals, poop log, and symptoms</p>
+              </div>
+              <div class="tabs">
+                <div class="tab active">Today</div>
+                <div class="tab">Week</div>
+                <div class="tab">Month</div>
+              </div>
+              <div class="cta">
+                <span>new entry</span>
+                <span>12:45 pm</span>
+              </div>
+              <div class="cards">
+                <div class="timeline-card">
+                  <div class="meta">
+                    <span>08:10 am</span>
+                    <span>breakfast</span>
+                  </div>
+                  <div class="food-row">
+                    <span class="food">pizza slice</span>
+                    <span class="food">coffee</span>
+                  </div>
+                  <span class="pill">energy okay</span>
+                </div>
+                <div class="timeline-card">
+                  <div class="meta">
+                    <span>11:40 am</span>
+                    <span>symptoms</span>
+                  </div>
+                  <div class="symptom-row">
+                    <span class="symptom">migraine</span>
+                    <span class="symptom">tummy ache</span>
+                  </div>
+                  <span class="pill">after dairy</span>
+                </div>
+                <div class="timeline-card">
+                  <div class="meta">
+                    <span>01:05 pm</span>
+                    <span>bowel log</span>
+                  </div>
+                  <div class="symptom-row">
+                    <span class="symptom">bm logged</span>
+                    <span class="pill">urgent</span>
+                  </div>
+                </div>
+              </div>
+              <div class="section-title">Bottom nav</div>
+              <div class="tabs">
+                <div class="tab active">Home</div>
+                <div class="tab">Log</div>
+                <div class="tab">Summary</div>
+                <div class="tab">Profile</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone">
+            <div class="phone-inner">
+              <div class="topbar">
+                <div class="tab active">add_entry.exe</div>
+                <div class="tiny-btn">x</div>
+              </div>
+              <div class="headline">
+                <h2>What happened?</h2>
+                <p>One screen that supports food, symptoms, and poop logs</p>
+              </div>
+              <div class="section-title">Choose category</div>
+              <div class="tabs">
+                <div class="tab active">Food</div>
+                <div class="tab">Symptoms</div>
+                <div class="tab">Poop</div>
+              </div>
+              <div class="log-grid">
+                <div class="picker">
+                  <div class="pixel-icon pizza"></div>
+                  <strong>Food item</strong>
+                  <p class="caption">Search, recent foods, custom entries</p>
+                </div>
+                <div class="picker">
+                  <div class="pixel-icon moon"></div>
+                  <strong>Time</strong>
+                  <p class="caption">Now, backdate, or schedule</p>
+                </div>
+                <div class="picker">
+                  <div class="pixel-icon tummy"></div>
+                  <strong>Intensity</strong>
+                  <p class="caption">Mild, medium, strong</p>
+                </div>
+                <div class="picker">
+                  <div class="pixel-icon storm"></div>
+                  <strong>Notes</strong>
+                  <p class="caption">Context, medication, stress, sleep</p>
+                </div>
+              </div>
+              <div class="section-title">Symptom icon row</div>
+              <div class="symptom-row">
+                <span class="symptom">night sweats</span>
+                <span class="symptom">headache</span>
+                <span class="symptom">migraine</span>
+                <span class="symptom">tummy ache</span>
+              </div>
+              <div class="section-title" style="margin-top:16px;">Save action</div>
+              <div class="cta">
+                <span>save entry</span>
+                <span>cute pixel bounce</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone">
+            <div class="phone-inner">
+              <div class="topbar">
+                <div class="tab active">summary.ai</div>
+                <div class="tiny-btn">?</div>
+              </div>
+              <div class="headline">
+                <h2>weekly pattern</h2>
+                <p>User chooses last week, last month, or custom range</p>
+              </div>
+              <div class="tabs">
+                <div class="tab active">Last week</div>
+                <div class="tab">Last month</div>
+                <div class="tab">Custom</div>
+              </div>
+              <div class="summary-box black">
+                <strong>Summary</strong>
+                <p class="caption" style="color:#f3efe9; margin-top:8px;">
+                  Symptoms happened most often after dairy-heavy meals and late
+                  dinners. Migraines peaked on Tuesday and Thursday.
+                </p>
+              </div>
+              <div class="summary-box">
+                <strong>Most common symptoms</strong>
+                <div class="bars">
+                  <div class="bar">
+                    <span>migraine</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:78%;"></div></div>
+                    <span>7x</span>
+                  </div>
+                  <div class="bar">
+                    <span>tummy</span>
+                    <div class="bar-track"><div class="bar-fill mint" style="width:64%;"></div></div>
+                    <span>5x</span>
+                  </div>
+                  <div class="bar">
+                    <span>sweats</span>
+                    <div class="bar-track"><div class="bar-fill butter" style="width:42%;"></div></div>
+                    <span>3x</span>
+                  </div>
+                </div>
+              </div>
+              <div class="summary-box">
+                <strong>Potential triggers</strong>
+                <div class="food-row" style="margin-top:10px;">
+                  <span class="food">dairy</span>
+                  <span class="food">fried food</span>
+                  <span class="food">late snacks</span>
+                </div>
+              </div>
+              <div class="cta">
+                <span>share summary</span>
+                <span>pdf / doctor</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="web-preview">
+        <div class="eyebrow">Future Website Companion</div>
+        <p class="caption">
+          The website can mirror the app for reviewing trends, exporting
+          summaries, and managing settings, while keeping the same pixel-soft
+          identity.
+        </p>
+        <div class="web-card">
+          <div class="web-grid">
+            <div class="sidebar">
+              <div class="menu-item">dashboard</div>
+              <div class="menu-item">timeline</div>
+              <div class="menu-item">symptom trends</div>
+              <div class="menu-item">food triggers</div>
+              <div class="menu-item">export summary</div>
+            </div>
+            <div class="web-main">
+              <div class="web-main-top">
+                <div class="web-main-card">
+                  <strong>Monthly Overview</strong>
+                  <p class="caption">A calm trend dashboard with the same pastel accents and pixel motifs.</p>
+                  <div class="bars">
+                    <div class="bar">
+                      <span>headache</span>
+                      <div class="bar-track"><div class="bar-fill" style="width:58%;"></div></div>
+                      <span>8</span>
+                    </div>
+                    <div class="bar">
+                      <span>bloating</span>
+                      <div class="bar-track"><div class="bar-fill mint" style="width:41%;"></div></div>
+                      <span>6</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="web-main-card">
+                  <strong>Pixel Assistant Card</strong>
+                  <p class="caption">A small companion character can highlight patterns and remind users to log.</p>
+                  <div class="avatar" style="margin-top:8px;"></div>
+                </div>
+              </div>
+              <div class="web-main-card">
+                <strong>Timeline Table</strong>
+                <p class="caption">Larger-screen review for meal timing, symptoms, bowel notes, and downloadable summaries.</p>
+                <div class="cards">
+                  <div class="timeline-card">03/20 · dinner · burger + fries · headache 2h later</div>
+                  <div class="timeline-card">03/21 · breakfast · yogurt · tummy ache 45m later</div>
+                  <div class="timeline-card">03/22 · overnight · night sweats · poor sleep</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
